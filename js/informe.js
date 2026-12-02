@@ -120,7 +120,7 @@ async function generar(o){
     if(!e)s1+=` El eje con mayor cumplimiento es ${ejesOrd[0].x.largo} (${T.pct(ejesOrd[0].c)}).`;
     const cumplidas=actsV.filter(a=>a.c>=100).length;
     s1+=` ${cumplidas} actividades alcanzaron el 100 % de lo programado.`;
-    if(o.vig===2026)s1+=' La vigencia 2026 tiene corte a octubre, por lo que varias actividades continúan en ejecución durante el segundo semestre.';
+    if(o.vig===2026)s1+=' La vigencia 2026 tiene corte a noviembre, por lo que varias actividades continúan en ejecución durante el segundo semestre.';
     para(s1);
     const tray=T.VIGS.map(yy=>e?T.AGG[yy].ejes[e.id].cumpl:T.AGG[yy].cumpl);
     para(`Trayectoria del cumplimiento: ${T.VIGS.map((yy,i)=>`${T.vigTxt(yy)}: ${T.pct(tray[i])}`).join(' · ')}.`,9,RGB.gris);

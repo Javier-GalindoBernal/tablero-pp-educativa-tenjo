@@ -50,19 +50,19 @@ const POB={hab:28000,grupos:[
   {g:'Educación superior y para el trabajo',n:1180,c:C.amarillo,i:'fa-user-graduate',d:'1.179 estudiantes con subsidio de transporte del Fondo Luis Carlos Galán y 1.055 con subsidios de educación para el trabajo y educación superior.'},
   {g:'Docentes',n:300,c:C.azul,i:'fa-chalkboard-user',d:'Docentes de instituciones públicas y privadas vinculados a las actividades de reconocimiento a la labor docente.'},
   {g:'Familias y comunidad',n:400,c:C.morado,i:'fa-people-roof',d:'200 familias con acompañamiento y orientación y 200 personas en el programa de bilingüismo, además de 60 talleres de escuela de padres.'}]};
-const ATN=[['Estudiantes en transporte escolar',1385],['Subsidio de transporte del Fondo Luis Carlos Galán',1179],['Subsidios de educación superior y para el trabajo',1055],['Tamizajes de peso y talla (PAE)',728],['Docentes reconocidos',300],['Estudiantes en educación financiera',200],['Personas en bilingüismo',200],['Familias acompañadas',200],['Estudiantes en curso Saber 11',190],['Estudiantes en acompañamiento académico',90]];
+const ATN=[['Estudiantes en transporte escolar',1385],['Subsidio de transporte del Fondo Luis Carlos Galán',1179],['Subsidios de educación superior y para el trabajo',1055],['Tamizajes de peso y talla (PAE)',658],['Docentes reconocidos',300],['Estudiantes en educación financiera',200],['Personas en bilingüismo',200],['Familias acompañadas',200],['Estudiantes en curso Saber 11',190],['Estudiantes en acompañamiento académico',90]];
 const CATS=[['Alimentación y salud','fa-apple-whole'],['Transporte y acceso','fa-bus-simple'],['Educación superior','fa-user-graduate'],['Familias y comunidad','fa-people-roof'],['Calidad educativa','fa-award'],['Tecnología y bilingüismo','fa-laptop-code']];
 /* [vigencia, eje, acción, categoría, cifra, unidad, título, texto] */
 const LOGROS=[
  [2026,2,'2.3.2','Transporte y acceso','1.385','estudiantes','Transporte escolar','Servicio para los estudiantes inscritos de las 3 IED con 42 rutas municipales, revisión mensual de los vehículos y coordinador de rutas.'],
  [2026,2,'2.5.2','Educación superior','1.179','estudiantes','Fondo Luis Carlos Galán','Subsidio de transporte para estudiantes de educación superior que cumplen los requisitos del programa.'],
  [2026,2,'2.2.1','Educación superior','1.055','estudiantes','Subsidios de educación superior y para el trabajo','Beneficiarios del Fondo Luis Carlos Galán en educación para el trabajo y educación superior.'],
- [2026,2,'2.2.6','Alimentación y salud','728','tamizajes','Peso y talla de beneficiarios del PAE','Seguimiento nutricional del Programa de Alimentación Escolar, con 50 talleres de hábitos saludables y 18 de alimentación saludable.'],
+ [2026,2,'2.2.6','Alimentación y salud','658','tamizajes','Peso y talla de beneficiarios del PAE','Seguimiento nutricional del Programa de Alimentación Escolar, con 50 talleres de hábitos saludables, 25 de alimentación saludable, 9 con padres de familia y 3 tiendas escolares caracterizadas.'],
  [2026,3,'3.1.3','Alimentación y salud','185','talleres','Salud mental escolar','Talleres de regulación emocional, prevención del bullying, prevención del consumo de SPA y comunicación asertiva con estudiantes focalizados.'],
  [2026,4,'4.1.5','Familias y comunidad','60','talleres','Escuela de padres','Talleres con padres y cuidadores sobre prevención del abuso, pautas de crianza, corresponsabilidad y manejo emocional.'],
  [2026,4,'4.1.8','Familias y comunidad','200','familias','Acompañamiento a familias','Orientación individual en corresponsabilidad familiar y manejo adecuado de conflictos.'],
- [2026,4,'4.1.21','Calidad educativa','300','docentes','Reconocimiento a la labor docente','Actividades de exaltación para docentes de instituciones públicas y privadas.'],
- [2026,4,'4.1.11','Calidad educativa','58','talleres','Proyecto de vida','Talleres para estudiantes de grados 5, 10 y 11: descubriendo mi potencial, explorando horizontes y construyendo mi destino.'],
+ [2026,4,'4.1.21','Calidad educativa','300','docentes','Reconocimiento a la labor docente','Actividades de exaltación para docentes de instituciones públicas y privadas, incentivos en el Día de la Excelencia Educativa y foro educativo anual.'],
+ [2026,4,'4.1.11','Calidad educativa','54','talleres','Proyecto de vida','Talleres para estudiantes de grados 5, 10 y 11: descubriendo mi potencial, explorando horizontes y construyendo mi destino.'],
  [2026,4,'4.1.19','Calidad educativa','190','estudiantes','Preparación para Pruebas Saber 11','Curso preparatorio para estudiantes de último grado de las 3 IED y 6 talleres de manejo del estrés.'],
  [2026,4,'4.1.1','Calidad educativa','3','olimpiadas','Olimpiadas pedagógicas','Olimpiadas de matemáticas, ortografía y creación literaria para estudiantes de grados 6 a 11.'],
  [2026,4,'4.2.1','Tecnología y bilingüismo','200','personas','Bilingüismo','Personas del municipio beneficiadas con el programa de lenguas extranjeras.'],
@@ -70,6 +70,12 @@ const LOGROS=[
  [2026,1,'1.2.1','Familias y comunidad','17','veredas','Iniciación deportiva','Programa de iniciación deportiva y exploración motriz en las 17 veredas.'],
  [2026,3,'3.2.5','Calidad educativa','200','estudiantes','Educación financiera','35 sesiones para estudiantes de grado noveno de las IED.'],
  [2026,4,'4.1.13','Familias y comunidad','1','programa','Alfabetización de adultos mayores','Programa de formación por ciclos I, II y III con sesiones presenciales.'],
+ [2026,2,'2.4.1','Familias y comunidad','100','sesiones','Jornada complementaria','Acompañamiento académico en contrajornada escolar a niñas, niños y jóvenes de 5 sectores priorizados del municipio.'],
+ [2026,3,'3.2.2','Calidad educativa','30','sesiones','Educación inclusiva','20 asesorías técnicas a instituciones públicas y privadas, 9 asesorías para actualizar el SIEE, rutas para estudiantes con NEE y 2 encuentros con familias sobre DUA y PIAR.'],
+ [2026,4,'4.1.3','Calidad educativa','187','informes','Seguimiento del programa Yo Aprendo','32 intervenciones del equipo interdisciplinario, 84 seguimientos con docentes y familias e informes individuales para cada estudiante beneficiario.'],
+ [2026,4,'4.1.18','Familias y comunidad','9','patrullajes','Convivencia y seguridad escolar','7 sesiones del comité de convivencia escolar, mesas técnicas del SIUCE y de prevención del consumo de SPA, y patrullajes a las IED.'],
+ [2026,2,'2.5.5','Educación superior','2','ferias','Feria Universitaria y de Servicios Educativos','Feria para estudiantes de grados 10 y 11 y feria de servicios educativos para funcionarios y contratistas de la Alcaldía.'],
+ [2026,2,'2.5.1','Educación superior','2','convenios','Nuevos convenios universitarios','Convenios suscritos con Uniasturias y Unicervantes para ampliar las oportunidades de educación superior.'],
  [2025,2,'2.3.2','Transporte y acceso','12.000','recorridos','Transporte escolar','40 rutas diarias en las 13 sedes, 11 inspecciones a los vehículos y 10 capacitaciones a monitoras.'],
  [2025,2,'2.2.6','Alimentación y salud','800','tamizajes','Tamizajes del PAE','100 talleres de hábitos de vida saludable y 4 conceptos sanitarios favorables para tiendas escolares.'],
  [2025,4,'4.1.4','Calidad educativa','1.122','intervenciones','Equinoterapia','Terapias asistidas con caballos para 70 beneficiarios en la Finca El Diamante, vereda Carrasquilla.'],
@@ -113,7 +119,7 @@ const filtAct=()=>G().acts.filter(a=>VIS(a)&&(!S.eje||a.e===S.eje));
 const filtAcc=()=>Object.values(G().acc).filter(x=>(!S.eje||x.e===S.eje)&&x.c>0).sort((a,b)=>a.a.localeCompare(b.a,undefined,{numeric:true}));
 function estPill(c){return `<span class="pill ${c>=100?'':'y'}">${estado(c)}</span>`}
 function progHTML(c,col){return `<div class="prog"><span data-w="${Math.min(c,100)}" style="width:0;background:${col}"></span></div>`}
-const vigTxt=y=>y===2026?'2026 (corte octubre)':String(y);
+const vigTxt=y=>y===2026?'2026 (corte noviembre)':String(y);
 
 /* ======================= MARCO ======================= */
 const RUTAS={inicio:['Resumen ejecutivo',vInicio],avance:['Avance por eje, línea y acción',vAvance],logros:['Logros obtenidos',vLogros],poblacion:['Población beneficiada',vPoblacion],actividades:['Explorador de actividades',vActividades],dependencias:['Dependencias y Plan de Desarrollo',vDependencias],informes:['Informes PDF',v=>window.vInformes(v)]};
@@ -211,7 +217,7 @@ function vInicio(v){
     yAxis:{type:'value',show:false,max:118,min:0},
     series:[{type:'bar',barMaxWidth:46,label:{show:true,position:'top',fontWeight:800,fontFamily:'Montserrat',color:C.tinta,formatter:p=>pct(p.value)},
       data:tv.map((v,i)=>({value:+v.toFixed(1),itemStyle:{borderRadius:[10,10,0,0],color:VIGS[i]===S.vig?(e?e.c:C.verde):C.dim}}))}],
-    graphic:[{type:'text',right:6,bottom:0,style:{text:'* corte octubre',fontSize:11,fill:C.gris}}]});
+    graphic:[{type:'text',right:6,bottom:0,style:{text:'* corte noviembre',fontSize:11,fill:C.gris}}]});
   tray.on('click',p=>setVig(+p.name));
 
   const ejesV=EJES.filter(x=>!S.eje||x.id===S.eje);

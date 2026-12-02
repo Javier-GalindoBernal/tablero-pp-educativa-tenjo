@@ -25,8 +25,8 @@ const PREGUNTAS=[
 const CIFRAS=[
  [['transporte','rutas'],'1.385','estudiantes con servicio de transporte escolar en 2026','42 rutas municipales; la meta 162 del Plan de Desarrollo está al 100 % (1.373 estudiantes focalizados). En 2025 se realizaron 12.000 recorridos.'],
  [['luis carlos galan','fondo'],'1.179','estudiantes con subsidio de transporte del Fondo Luis Carlos Galán en 2026','Además, 1.055 subsidios de educación para el trabajo y educación superior. En 2024 se entregaron 1.108 bonos de transporte universitario.'],
- [['tamizaje','peso y talla'],'728','tamizajes de peso y talla a beneficiarios del PAE en 2026','Meta anual: 800. En 2025 se realizaron 800.'],
- [['pae','alimentacion escolar'],'2.800','estudiantes de las IED beneficiados con el Programa de Alimentación Escolar','Meta 161 del Plan de Desarrollo al 100 %. En 2026 se realizaron 728 tamizajes de peso y talla.'],
+ [['tamizaje','peso y talla'],'658','tamizajes de peso y talla a beneficiarios del PAE en 2026','Meta anual: 650, superada. En 2025 se realizaron 800.'],
+ [['pae','alimentacion escolar'],'2.800','estudiantes de las IED beneficiados con el Programa de Alimentación Escolar','Meta 161 del Plan de Desarrollo al 100 %. En 2026 se realizaron 658 tamizajes de peso y talla.'],
  [['saber 11','pruebas saber'],'190','estudiantes en el curso preparatorio para las Pruebas Saber 11 en 2026','220 en 2025 y 177 en 2024.'],
  [['biling','ingles'],'200','personas en el programa de bilingüismo en 2026','150 en 2025 y 105 en 2024. Meta 177 del Plan de Desarrollo: mínimo 500 personas en el cuatrienio.'],
  [['escuela de padres','escuelas de padres'],'60','talleres de escuela de padres en 2026','60 escuelas de padres en 2025 y 48 en 2024.'],
@@ -124,7 +124,7 @@ const H={
   return {html:`${ctxVig(y)}<p>En <b>${vigTxt(y)}</b> el plan de acción alcanza un cumplimiento de <b>${pct(g.cumpl)}</b>, con <b>${g.gest} de ${T().TOTAL_ACC}</b> acciones gestionadas y <b>${v.length}</b> actividades con avance; <b>${cumplidas}</b> de ellas ya están al 100 %.</p>
    ${kpis([[pct(g.cumpl),'cumplimiento'],[pct(g.pond),'avance ponderado'],[`${g.gest}/${T().TOTAL_ACC}`,'acciones'],[String(v.length),'actividades']])}
    ${barras(T().EJES.map(x=>[x.nombre,g.ejes[x.id].cumpl,x.c]))}
-   <p>El eje con mayor cumplimiento es <b>${ord[0].x.largo}</b> (${pct(ord[0].c)}).</p>${y===2026?nota('La vigencia 2026 tiene corte a octubre; varias actividades del segundo semestre siguen en ejecución.'):''}`,
+   <p>El eje con mayor cumplimiento es <b>${ord[0].x.largo}</b> (${pct(ord[0].c)}).</p>${y===2026?nota('La vigencia 2026 tiene corte a noviembre; varias actividades del segundo semestre siguen en ejecución.'):''}`,
    chips:['Compara el avance de 2024, 2025 y 2026','¿Cuáles son las acciones más rezagadas?','¿Cuáles son los principales logros de '+y+'?'],ir:{label:'Ver resumen en el tablero',vig:y,ruta:'inicio'}}},
  eje(e){const y=e.vig,g=T().AGG[y];const id=e.eje||e.ejeK;
   if(e.linea){const L=g.lin[e.linea];const nom=T().LINEAS[e.linea];const x=T().ejeDe(+e.linea[0]);
@@ -159,7 +159,7 @@ const H={
   const pend=g.acts.filter(a=>(!id||a.e===id)&&a.c<100).length;
   return {html:`${ctxVig(y)}<p>${L.length===1?'La acción con menor cumplimiento':'Estas son las <b>'+L.length+'</b> acciones con menor cumplimiento'} en <b>${vigTxt(y)}</b>${id?' en el eje '+id:''} (mayor oportunidad de avance)${L.length===1?' es':''}:</p>
    ${barras(L.map(a=>[accNom(a.a),a.c,ejeCol(a.e),`${a.acts.filter(x=>x.c<100).length} actividad(es) en avance`]))}
-   <p>En total hay <b>${pend}</b> actividades por debajo del 100 %.</p>${y===2026?nota('Al corte de octubre, buena parte de estas actividades tiene programado el segundo semestre; su cumplimiento debería subir al cierre de la vigencia.'):''}`,
+   <p>En total hay <b>${pend}</b> actividades por debajo del 100 %.</p>${y===2026?nota('Al corte de noviembre, buena parte de estas actividades tiene programado el segundo semestre; su cumplimiento debería subir al cierre de la vigencia.'):''}`,
    chips:[`¿Cómo va la acción ${L[0].a}?`,'¿Qué recomiendas priorizar?','¿Qué actividades siguen en avance?'],ir:{label:'Ver acciones en el tablero',vig:y,eje:id||0,ruta:'avance'}}},
  mejores(e){const y=e.vig,g=T().AGG[y];const id=e.eje||e.ejeK;const n=e.n||5;
   const L=Object.values(g.acc).filter(a=>(!id||a.e===id)&&a.c>0).sort((a,b)=>b.c-a.c||b.nVis-a.nVis).slice(0,n);
@@ -175,7 +175,7 @@ const H={
    <table class="ia-tbl"><tr><th>Vigencia</th><th>Cumplimiento</th><th>Ponderado</th><th>Acciones</th></tr>${V.map(v=>{const r=row(v);return `<tr><td>${vigTxt(v)}</td><td><b>${pct(r.cumpl)}</b></td><td>${pct(r.pond)}</td><td>${r.gest}</td></tr>`}).join('')}</table>
    ${id?'':barras(V.map(v=>[vigTxt(v),T().AGG[v].cumpl,v===2026?'#055B2A':'#7FA48C']))}
    <p>La vigencia con mejor resultado es <b>${vigTxt(V.slice().sort((a,b)=>row(b).cumpl-row(a).cumpl)[0])}</b>, con ${pct(row(V.slice().sort((a,b)=>row(b).cumpl-row(a).cumpl)[0]).cumpl)} de cumplimiento.</p>
-   ${nota('2025 cerró con 100 % de cumplimiento. 2026 tiene corte a octubre y aún se ejecuta el segundo semestre.')}`,
+   ${nota('2025 cerró con 100 % de cumplimiento. 2026 tiene corte a noviembre y aún se ejecuta el segundo semestre.')}`,
    chips:['¿Qué acciones mejoraron frente a 2025?','¿Qué eje tiene mayor cumplimiento?']}},
  mejora(e){const fr=e.q.match(/frente a(l)?( ano)? (20\d\d)/);let p,y;if(fr){p=+fr[3];const o=(e.vigs||[]).filter(v=>v!==p);y=o.length?Math.max(...o):(T().S.vig>p?T().S.vig:p+1)}else{y=e.vig===2024?2025:e.vig;p=(e.vigs&&e.vigs.length>1)?Math.min(...e.vigs):y-1}if(y>2026)y=2026;const A=T().AGG[y].acc,B=T().AGG[p]&&T().AGG[p].acc;
   if(!B)return {html:'<p>No tengo una vigencia anterior para comparar.</p>'};
@@ -184,7 +184,7 @@ const H={
   let extra='';if(!up.length&&p>2024&&T().AGG[2024]){const C2=T().AGG[2024].acc;const u2=Object.keys(A).filter(k=>C2[k]&&A[k].c-C2[k].c>0.05).map(k=>({a:k,o:C2[k].c,c:A[k].c,d:A[k].c-C2[k].c})).sort((a,b)=>b.d-a.d);
     if(u2.length)extra=`<p>Frente a <b>2024</b>, <b>${u2.length}</b> acciones aumentaron su cumplimiento:</p><ul class="ia-ul">${u2.map(x=>`<li><b>${accNom(x.a)}</b>: ${pct(x.o,0)} → <b>${pct(x.c,0)}</b> (+${fmt(x.d,1)} pts)</li>`).join('')}</ul>`}
   return {html:`<p>Comparación de <b>${vigTxt(y)}</b> frente a <b>${p}</b>:</p>${up.length?`<p><b>${up.length}</b> acciones aumentaron su cumplimiento:</p><ul class="ia-ul">${up.map(x=>`<li><b>${accNom(x.a)}</b>: ${pct(x.o,0)} → <b>${pct(x.c,0)}</b> (+${fmt(x.d,1)} pts)</li>`).join('')}</ul>`:(p===2025?'<p>2025 cerró con todas sus acciones gestionadas al 100 %, por lo que no hay aumentos frente a esa vigencia.</p>':'<p>No hay acciones con aumento de cumplimiento en esta comparación.</p>')}${extra}
-   <p><b>${same.length}</b> acciones se mantuvieron al 100 % en ambas vigencias.</p>${y===2026?nota('2026 tiene corte a octubre: las variaciones negativas frente a 2025 corresponden sobre todo a actividades del segundo semestre aún en ejecución.'):''}`,
+   <p><b>${same.length}</b> acciones se mantuvieron al 100 % en ambas vigencias.</p>${y===2026?nota('2026 tiene corte a noviembre: las variaciones negativas frente a 2025 corresponden sobre todo a actividades del segundo semestre aún en ejecución.'):''}`,
    chips:['Compara el avance de 2024, 2025 y 2026','¿Cuáles son las acciones más rezagadas?']}},
  recomendacion(e){const y=e.vig,g=T().AGG[y];const low=Object.values(g.acc).filter(a=>a.c<100).sort((a,b)=>a.c-b.c).slice(0,3);
   const sin=Object.keys(T().ACCN).filter(a=>!g.acc[a]);const s2=g.acts.filter(a=>a.c<100&&!a.s2).length;
@@ -211,7 +211,7 @@ const H={
  semestre(e){const y=e.vig,g=T().AGG[y];
   const r=T().EJES.map(x=>[x,g.acts.filter(a=>a.e===x.id&&a.s1>0).length,g.acts.filter(a=>a.e===x.id&&a.s2>0).length]);
   const t1=r.reduce((s,x)=>s+x[1],0),t2=r.reduce((s,x)=>s+x[2],0);
-  return {html:`${ctxVig(y)}<p>En <b>${vigTxt(y)}</b>, <b>${t1}</b> actividades reportan ejecución en el primer semestre y <b>${t2}</b> en el segundo.</p><table class="ia-tbl"><tr><th>Eje</th><th>Sem. 1</th><th>Sem. 2</th></tr>${r.map(([x,a,b])=>`<tr><td><span class="ia-dot" style="background:${x.c}"></span>${esc(x.nombre)}</td><td>${a}</td><td>${b}</td></tr>`).join('')}</table>${y===2026?nota('El segundo semestre de 2026 está en curso (corte octubre).'):''}`,chips:['¿Qué actividades siguen en avance?']}},
+  return {html:`${ctxVig(y)}<p>En <b>${vigTxt(y)}</b>, <b>${t1}</b> actividades reportan ejecución en el primer semestre y <b>${t2}</b> en el segundo.</p><table class="ia-tbl"><tr><th>Eje</th><th>Sem. 1</th><th>Sem. 2</th></tr>${r.map(([x,a,b])=>`<tr><td><span class="ia-dot" style="background:${x.c}"></span>${esc(x.nombre)}</td><td>${a}</td><td>${b}</td></tr>`).join('')}</table>${y===2026?nota('El segundo semestre de 2026 está en curso (corte noviembre).'):''}`,chips:['¿Qué actividades siguen en avance?']}},
  actividades(e){const y=e.vig,g=T().AGG[y];const id=e.eje||e.ejeK;const V=g.acts.filter(a=>T().VIS(a)&&(!id||a.e===id));
   const c=V.filter(a=>a.c>=100),p=V.filter(a=>a.c<100);const q=e.q;
   const wantP=/avance|pendiente|ejecucion|faltan|curso/.test(q);
@@ -249,7 +249,7 @@ const H={
   const ord=T().EJES.map(x=>({x,c:g.ejes[x.id].cumpl})).sort((a,b)=>b.c-a.c);const L=T().LOGROS.filter(l=>l[0]===y).slice(0,4);
   const t=`La Política Pública Educativa del municipio de Tenjo registra en la vigencia ${vigTxt(y)} un cumplimiento del ${pct(g.cumpl)} en su plan de acción, con ${g.gest} de sus ${T().TOTAL_ACC} acciones gestionadas y ${v.length} actividades con avance, ${cumplidas} de ellas cumplidas al 100 %. El eje con mayor desempeño es ${ord[0].x.largo}, con ${pct(ord[0].c)}. ${L.length?'Entre los principales resultados se destacan: '+L.map(l=>`${l[4]} ${l[5]} (${l[6].toLowerCase()})`).join('; ')+'. ':''}La política vincula aproximadamente a ${fmt(tot)} personas, entre estudiantes de las instituciones educativas, jóvenes en educación superior y para el trabajo, docentes, familias y comunidad, cerca del ${pct(tot/P.hab*100)} de los habitantes del municipio.`;
   return {html:`<p>Este es un texto listo para usar en informes, presentaciones o comunicaciones:</p><div class="ia-texto">${esc(t)}</div>`,copiar:t,chips:['Genera el informe en PDF','¿Cuáles son los principales logros de '+y+'?']}},
- fuente(){return {html:`<p>Los datos del tablero provienen de la <b>matriz de seguimiento de la Política Pública Educativa</b> del municipio de Tenjo y de su relación con el <b>Plan de Desarrollo Territorial</b>.</p><ul class="ia-ul"><li><b>Vigencias:</b> 2024, 2025 y 2026.</li><li><b>Fecha de corte 2026:</b> octubre de 2026; varias actividades del segundo semestre siguen en ejecución.</li><li><b>Población:</b> estimación sobre 28.000 habitantes con base en la matriz y en las metas 161, 162, 174 y 181 del PDT.</li></ul>`,chips:['¿Cómo se calcula el avance?','¿Qué es la política y cómo está organizada?']}},
+ fuente(){return {html:`<p>Los datos del tablero provienen de la <b>matriz de seguimiento de la Política Pública Educativa</b> del municipio de Tenjo y de su relación con el <b>Plan de Desarrollo Territorial</b>.</p><ul class="ia-ul"><li><b>Vigencias:</b> 2024, 2025 y 2026.</li><li><b>Fecha de corte 2026:</b> noviembre de 2026; varias actividades del segundo semestre siguen en ejecución.</li><li><b>Población:</b> estimación sobre 28.000 habitantes con base en la matriz y en las metas 161, 162, 174 y 181 del PDT.</li></ul>`,chips:['¿Cómo se calcula el avance?','¿Qué es la política y cómo está organizada?']}},
  buscar(e){const y=e.vig,g=T().AGG[y];const terms=e.temas.length?e.temas:e.q.split(' ').filter(w=>w.length>4);
   const hit=a=>{const t=norm(a.d+' '+a.r+' '+(T().ACC_TXT[a.a]||''));return terms.some(k=>t.includes(k))};
   let L=g.acts.filter(a=>T().VIS(a)&&hit(a));let yy=y;

@@ -1,6 +1,6 @@
 # Tablero de seguimiento · Política Pública Educativa · Tenjo
 
-Tablero interactivo con el avance, los logros y la población beneficiada de la Política Pública Educativa del municipio de Tenjo (Cundinamarca), vigencias 2024, 2025 y 2026 (corte octubre).
+Tablero interactivo con el avance, los logros y la población beneficiada de la Política Pública Educativa del municipio de Tenjo (Cundinamarca), vigencias 2024, 2025 y 2026 (corte noviembre).
 
 **Alcaldía de Tenjo · Secretaría de Planeación y Desarrollo Territorial** · Desarrollado por **Global Analitik SAS**
 
